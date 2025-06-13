@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Rodriguez - AI Engineer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <link rel="stylesheet" href="voice-ai.css">
+    <style>
+        @keyframes joshua-size-pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        /* Pulse the whole circle container */
+        .image-placeholder {
+            animation: joshua-size-pulse 3s ease-in-out infinite;
+            transform-origin: center center;
+        }
+        /* Make sure the image fills the circle and is not animated */
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            animation: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Joshua Rodriguez</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#skills" class="nav-link">Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-right">
+                <button class="interview-btn" id="interviewBtn" onclick="startVoiceInterview()" aria-label="Start voice interview">
+                    <i class="fas fa-microphone"></i>
+                    Interview Josh
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                </button>
+                <div class="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="gradient-text">Joshua Rodriguez</span>
+                    </h1>
+                    <h2 class="hero-subtitle">Agentic AI Engineer & LLM Specialist</h2>
+                    <p class="hero-description">
+                        Building sophisticated AI agent systems that autonomously reason, plan, and execute complex tasks. 
+                        Specializing in multi-agent architectures, RAG systems, and intelligent LLM orchestration.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i>
+                            View My Work
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <i class="fas fa-envelope"></i>
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        <img src="IMG_3713.JPG" alt="Joshua Rodriguez" class="profile-photo" />
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-arrow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Mastering autonomous AI agents and intelligent systems</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Agentic AI Mastery</h3>
+                        <p>Expert in building autonomous AI agents using LangGraph, CrewAI, and AutoGen. Specialized in multi-agent systems, tool calling, and function orchestration.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>LLM Integration</h3>
+                        <p>Advanced experience integrating multiple LLM providers, implementing RAG architectures, and optimizing vector databases for production AI systems.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Agent Innovation</h3>
+                        <p>Pioneer in developing novel agent workflows, implementing structured output generation, and creating self-improving AI systems with advanced reasoning capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical Skills</h2>
+                <p class="section-subtitle">Cutting-edge frameworks for agentic AI development</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-robot"></i> Generative AI & LLMs</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">OpenAI API</span>
+                        <span class="skill-tag">Claude API</span>
+                        <span class="skill-tag">Gemini API</span>
+                        <span class="skill-tag">Hugging Face</span>
+                        <span class="skill-tag">Ollama</span>
+                        <span class="skill-tag">LiteLLM</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-cogs"></i> Agentic AI Frameworks</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">LangChain</span>
+                        <span class="skill-tag">LangGraph</span>
+                        <span class="skill-tag">CrewAI</span>
+                        <span class="skill-tag">AutoGen</span>
+                        <span class="skill-tag">Semantic Kernel</span>
+                        <span class="skill-tag">LlamaIndex</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-search"></i> RAG & Vector Systems</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Pinecone</span>
+                        <span class="skill-tag">Weaviate</span>
+                        <span class="skill-tag">Chroma</span>
+                        <span class="skill-tag">FAISS</span>
+                        <span class="skill-tag">Qdrant</span>
+                        <span class="skill-tag">OpenSearch</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> AI Development Stack</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">Streamlit</span>
+                        <span class="skill-tag">Gradio</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Redis</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-cloud"></i> AI Infrastructure & Deployment</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS Bedrock</span>
+                        <span class="skill-tag">Azure OpenAI</span>
+                        <span class="skill-tag">Vercel AI SDK</span>
+                        <span class="skill-tag">LangSmith</span>
+                        <span class="skill-tag">W&B</span>
+                        <span class="skill-tag">Modal</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-microchip"></i> Function Calling & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">OpenAI Functions</span>
+                        <span class="skill-tag">Tool Calling</span>
+                        <span class="skill-tag">Structured Output</span>
+                        <span class="skill-tag">JSON Schema</span>
+                        <span class="skill-tag">Pydantic</span>
+                        <span class="skill-tag">Instructor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Autonomous AI agents and intelligent system architectures</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card" onclick="window.location.href='fantasy-football-blog.html'">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="fantasy-football-blog.html" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                                <!-- <a href="#" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a> -->
+                            </div>
+                        </div>
+                        <img src="fantasy.png" alt="Fantasy Football Trade Analyzer" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Fantasy Football Trade Analyzer</h3>
+                        <p class="project-description">
+                            Full-stack AI-powered fantasy football trade analyzer that uses LangGraph and LLMs to provide 
+                            contextual trade evaluations, considering player performance, injury reports, and league dynamics 
+                            instead of relying on hardcoded statistical formulas.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">LangGraph</span>
+                            <span class="tech-tag">Neon DB</span>
+                            <span class="tech-tag">NextAuth</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="window.location.href='bank-chatbot-blog.html'">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="bank-chatbot-blog.html" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                                <!-- <a href="#" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a> -->
+                            </div>
+                        </div>
+                        <img src="code.png" alt="Bank Customer Service Chatbot" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Bank Customer Service Classification Bot</h3>
+                        <p class="project-description">
+                            Intelligent 4-agent customer service system featuring classification, routing, human handoff, 
+                            and automated response capabilities. Built with LangGraph workflows to handle complex bank 
+                            customer inquiries with smart escalation and context-aware responses.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">LangChain</span>
+                            <span class="tech-tag">LangGraph</span>
+                            <span class="tech-tag">OpenAI</span>
+                            <span class="tech-tag">Jupyter</span>
+                        </div>
+                    </div>
+                </div>
+<!--
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                                <a href="#" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="project-content">
+                        <h3 class="project-title">AI Code Generation Platform</h3>
+                        <p class="project-description">
+                            Intelligent code generation system with function calling capabilities, automated testing, 
+                            and self-improving agents that learn from code execution feedback.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">OpenAI Functions</span>
+                            <span class="tech-tag">AutoGen</span>
+                            <span class="tech-tag">Instructor</span>
+                            <span class="tech-tag">Streamlit</span>
+                        </div>
+                    </div>
+               
+                </div>
+ -->
+                <div class="project-card" onclick="window.location.href='portfolio-copilot-blog.html'">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="portfolio-copilot-blog.html" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                                <!-- <a href="#" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a> -->
+                            </div>
+                        </div>
+                        <img src="portfolio.png" alt="AI-Powered Portfolio" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">AI-Powered Portfolio with Copilot</h3>
+                        <p class="project-description">
+                            Interactive portfolio website featuring Joshua's Copilot - an intelligent AI assistant 
+                            built with LangChain and LangGraph that allows visitors to ask natural language questions 
+                            about my experience, skills, and projects using RAG and structured knowledge retrieval.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">LangChain</span>
+                            <span class="tech-tag">LangGraph</span>
+                            <span class="tech-tag">ChromaDB</span>
+                            <span class="tech-tag">FastAPI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-subtitle">Ready to collaborate on your next AI project?</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p><a href="mailto:jrod72300@outlook.com">jrod72300@outlook.com</a></p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <p><a href="https://www.linkedin.com/in/joshua-rodriguez-8b854014b/" target="_blank">linkedin.com/in/joshua-rodriguez</a></p>
+                    </div>
+                    <!-- <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <h3>GitHub</h3>
+                        <p>github.com/joshua-rodriguez</p>
+                    </div> -->
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Joshua Rodriguez. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/joshua-rodriguez-8b854014b/" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="voice-ai.js"></script>
+</body>
+</html> 

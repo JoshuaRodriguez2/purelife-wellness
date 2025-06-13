@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Football Trade Analyzer - Joshua Rodriguez</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <link rel="stylesheet" href="voice-ai.css">
+    <style>
+        .blog-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin-top: 100px; /* Account for fixed navbar */
+        }
+        
+        .blog-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .blog-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .blog-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .back-arrow {
+            position: fixed;
+            top: 100px;
+            left: 2rem;
+            background: transparent;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            font-size: 1.5rem;
+            border-radius: 50%;
+        }
+        
+        .back-arrow:hover {
+            background: rgba(72, 118, 236, 0.1);
+            color: var(--primary-color);
+            transform: translateX(-3px);
+        }
+        
+        
+        .blog-content {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .blog-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        .section-title {
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .tech-item {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+        
+        .use-case-list {
+            display: grid;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .use-case-item {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .use-case-item h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .use-case-item h3 i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .architecture-diagram {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        .project-image {
+            width: 120%;
+            max-width: 935px;
+            height: auto;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .challenge-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .challenge, .solution {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .challenge h4, .solution h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .challenge p, .solution p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-container {
+                padding: 1rem;
+                margin-top: 120px;
+            }
+            
+            .blog-title {
+                font-size: 2rem;
+            }
+            
+            .challenge-solution {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-arrow {
+                top: 80px;
+                left: 1rem;
+                padding: 0.4rem;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                
+            </div>
+            
+            <div class="nav-right">
+                <button class="interview-btn" id="interviewBtn" onclick="startVoiceInterview()" aria-label="Start voice interview">
+                    <i class="fas fa-microphone"></i>
+                    Interview Josh
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                </button>
+                <div class="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="back-arrow" onclick="window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i>
+    </div>
+
+    <div class="blog-container">
+        <header class="blog-header">
+            <h1 class="blog-title">Fantasy Football Trade Analyzer</h1>
+            <p class="blog-subtitle">
+                A full-stack AI-powered platform that revolutionizes fantasy football trading through intelligent analysis and contextual recommendations
+            </p>
+        </header>
+
+        <img src="fantasy.png" alt="Fantasy Football Trade Analyzer" class="project-image">
+
+        <div class="blog-content">
+            <section class="blog-section">
+                <h2 class="section-title">Project Overview</h2>
+                <p>
+                    The Fantasy Football Trade Analyzer is a sophisticated AI-powered platform that transforms how fantasy football managers evaluate and execute trades. Unlike traditional tools that rely on rigid statistical formulas, this system uses advanced language models and graph-based reasoning to provide contextual, intelligent trade recommendations.
+                </p>
+                <p>
+                    Built with modern web technologies and cutting-edge AI frameworks, the platform analyzes player performance, injury reports, team dynamics, and league-specific factors to deliver personalized trade insights that go beyond simple numerical comparisons.
+                </p>
+            </section>
+
+            <section class="blog-section">
+                <h2 class="section-title">Technology Stack</h2>
+                <div class="tech-stack">
+                    <span class="tech-item">Next.js 14</span>
+                    <span class="tech-item">React</span>
+                    <span class="tech-item">TypeScript</span>
+                    <span class="tech-item">LangGraph</span>
+                    <span class="tech-item">LangChain</span>
+                    <span class="tech-item">OpenAI GPT-4</span>
+                    <span class="tech-item">Neon PostgreSQL</span>
+                    <span class="tech-item">NextAuth.js</span>
+                    <span class="tech-item">Tailwind CSS</span>
+                    <span class="tech-item">Prisma ORM</span>
+                    <span class="tech-item">Vercel</span>
+                </div>
+            </section>
+
+            <section class="blog-section">
+                <h2 class="section-title">Key Features & Use Cases</h2>
+                <div class="use-case-list">
+                    <div class="use-case-item">
+                        <h3><i class="fas fa-brain"></i> Intelligent Trade Analysis</h3>
+                        <p>AI-powered evaluation that considers player performance trends, injury history, team dynamics, and matchup schedules to provide comprehensive trade recommendations.</p>
+                    </div>
+                    <div class="use-case-item">
+                        <h3><i class="fas fa-chart-line"></i> Contextual Player Scoring</h3>
+                        <p>Dynamic scoring system that adapts to league settings, scoring formats, and roster construction rather than using one-size-fits-all rankings.</p>
+                    </div>
+                    <div class="use-case-item">
+                        <h3><i class="fas fa-users"></i> League-Specific Insights</h3>
+                        <p>Personalized recommendations based on your specific league's trading patterns, team needs, and competitive landscape.</p>
+                    </div>
+                    <div class="use-case-item">
+                        <h3><i class="fas fa-clock"></i> Real-Time Updates</h3>
+                        <p>Continuous integration of breaking news, injury reports, and performance updates to keep trade recommendations current and relevant.</p>
+                    </div>
+                    <div class="use-case-item">
+                        <h3><i class="fas fa-history"></i> Trade History Tracking</h3>
+                        <p>Comprehensive logging of all trade proposals and outcomes with AI-powered analysis of trading patterns and success rates.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="blog-section">
+                <h2 class="section-title">Architecture & Implementation</h2>
+                <div class="architecture-diagram">
+                    <h3>Multi-Agent AI Workflow</h3>
+                    <p>The system employs a sophisticated LangGraph workflow with specialized agents:</p>
+                </div>
+                <div class="challenge-solution">
+                    <div class="challenge">
+                        <h4>Data Collection Agent</h4>
+                        <p>Aggregates player statistics, injury reports, team news, and league-specific data from multiple sources in real-time.</p>
+                    </div>
+                    <div class="solution">
+                        <h4>Analysis Agent</h4>
+                        <p>Processes collected data through advanced ML models to identify patterns, trends, and trading opportunities.</p>
+                    </div>
+                    <div class="challenge">
+                        <h4>Context Agent</h4>
+                        <p>Evaluates league-specific factors, team needs, and user preferences to personalize recommendations.</p>
+                    </div>
+                    <div class="solution">
+                        <h4>Recommendation Agent</h4>
+                        <p>Synthesizes all inputs to generate actionable trade suggestions with confidence scores and reasoning.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="blog-section">
+                <h2 class="section-title">Key Challenges & Solutions</h2>
+                <div class="challenge-solution">
+                    <div class="challenge">
+                        <h4>Challenge: Static Rankings</h4>
+                        <p>Traditional tools rely on fixed player rankings that don't account for league-specific contexts or changing circumstances.</p>
+                    </div>
+                    <div class="solution">
+                        <h4>Solution: Dynamic AI Analysis</h4>
+                        <p>Implemented LangGraph workflows that adapt to real-time data and provide contextual, personalized recommendations.</p>
+                    </div>
+                    <div class="challenge">
+                        <h4>Challenge: Information Overload</h4>
+                        <p>Fantasy managers struggle to process vast amounts of player data, news, and statistics effectively.</p>
+                    </div>
+                    <div class="solution">
+                        <h4>Solution: Intelligent Summarization</h4>
+                        <p>AI agents distill complex information into clear, actionable insights with reasoning explanations.</p>
+                    </div>
+                    <div class="challenge">
+                        <h4>Challenge: Real-Time Updates</h4>
+                        <p>Keeping trade recommendations current with breaking news and last-minute developments.</p>
+                    </div>
+                    <div class="solution">
+                        <h4>Solution: Event-Driven Architecture</h4>
+                        <p>Implemented webhook-based system that triggers re-analysis when significant events occur.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="blog-section">
+                <h2 class="section-title">Technical Highlights</h2>
+                <ul>
+                    <li><strong>Graph-Based Reasoning:</strong> LangGraph enables complex decision-making workflows that mirror human trading logic</li>
+                    <li><strong>Vector Embeddings:</strong> Semantic search capabilities for finding similar players and trade scenarios</li>
+                    <li><strong>Real-Time Processing:</strong> Sub-second response times for trade analysis through optimized data pipelines</li>
+                    <li><strong>Scalable Architecture:</strong> Microservices design supporting thousands of concurrent users during peak fantasy seasons</li>
+                    <li><strong>Advanced Caching:</strong> Intelligent caching strategies reducing API costs while maintaining data freshness</li>
+                    <li><strong>Security & Privacy:</strong> End-to-end encryption and secure authentication protecting sensitive league data</li>
+                </ul>
+            </section>
+
+           
+            <section class="blog-section">
+                <h2 class="section-title">Future Enhancements</h2>
+                <p>
+                    The platform continues to evolve with planned features including:
+                </p>
+                <ul>
+                    <li>Advanced predictive modeling for season-long player performance</li>
+                    <li>Integration with popular fantasy platforms for seamless trade execution</li>
+                    <li>Mobile app development for on-the-go trade analysis</li>
+                    <li>Expanded sports coverage beyond football</li>
+                    <li>Social features for trade negotiation and league communication</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="voice-ai.js"></script>
+</body>
+</html> 
